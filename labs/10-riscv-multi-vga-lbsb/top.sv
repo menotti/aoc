@@ -1,12 +1,11 @@
-module top #(parameter VGA_BITS = 8) (
+module top #(parameter VGA_BITS = 4) (
   input CLOCK_50, // 50MHz
   input [9:0] SW,
   output reg [9:0] LEDR,
   output [6:0] HEX5, HEX4, HEX3, HEX2, HEX1, HEX0,
   output [VGA_BITS-1:0] VGA_R, VGA_G, VGA_B,
   output VGA_HS, VGA_VS,
-  output reg VGA_CLK = 0,
-  output VGA_BLANK_N, VGA_SYNC_N);
+  output reg VGA_CLK);
 
   wire VGA_DA; // In display area
   
@@ -64,6 +63,5 @@ module top #(parameter VGA_BITS = 8) (
   assign VGA_R = VGA_DA ? {vbyte[5:4], fill} : 0;
   assign VGA_G = VGA_DA ? {vbyte[3:2], fill} : 0;
   assign VGA_B = VGA_DA ? {vbyte[1:0], fill} : 0;
-  assign VGA_BLANK_N = 1'b1;
-  assign VGA_SYNC_N  = 1'b0;
 endmodule
+
